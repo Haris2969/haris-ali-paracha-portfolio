@@ -234,6 +234,30 @@
   .cv-card h3{font-size:1.15rem;font-weight:800;color:#fff}
   .cv-card p{color:var(--muted);font-size:.95rem;margin:9px 0 18px}
 
+  /* ---------- research publication ---------- */
+  .pub-card{
+    border:1px solid var(--line-strong);border-radius:20px;padding:36px;
+    background:linear-gradient(150deg,rgba(47,123,255,.14),var(--surface) 55%);
+    display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start;
+  }
+  .pub-kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;color:var(--sky);font-weight:600}
+  .pub-card h3{font-size:clamp(1.35rem,2.8vw,1.85rem);font-weight:800;color:#fff;margin-top:12px;max-width:26ch}
+  .pub-journal{color:var(--blue-bright);font-weight:700;margin-top:12px}
+  .pub-journal em{color:var(--muted);font-weight:500}
+  .pub-authors{color:var(--muted);font-size:.96rem;margin-top:6px}
+  .pub-authors strong{color:var(--ink)}
+  .pub-desc{color:var(--muted);margin-top:16px;max-width:46rem}
+  .pub-desc strong{color:var(--ink)}
+  .pub-keywords{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .pub-keywords span{font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35);color:#cfe9ff}
+  .pub-cta{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:210px}
+  .pub-cta .btn{white-space:nowrap}
+  .pub-cta small{color:var(--faint);font-size:.82rem;text-align:center;line-height:1.5}
+  @media (max-width:760px){
+    .pub-card{grid-template-columns:1fr;padding:26px 22px;gap:24px}
+    .pub-cta{min-width:0}
+  }
+
   /* ---------- faq + brief ---------- */
   .hire-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
   details.faq{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:12px}
@@ -344,6 +368,7 @@
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#credentials">Credentials</a>
+      <a href="#research">Research</a>
     </nav>
     <a class="btn btn-blue" href="#contact">Hire me</a>
   </div>
@@ -743,6 +768,37 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH PUBLICATION -->
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="rule"></div>
+        <h2>Research <span class="blue">publication</span></h2>
+        <p>Peer-reviewed work from my data science research — where machine learning meets computational biology.</p>
+      </div>
+      <article class="pub-card">
+        <div>
+          <p class="pub-kicker">CO-AUTHORED LITERATURE REVIEW</p>
+          <h3>Recent Advances in Protein Structure Prediction (2019–2024): A Literature Review from Traditional Methods to AI Models</h3>
+          <p class="pub-journal">Journal of Emerging Technology and Digital Transformation</p>
+          <p class="pub-authors"><strong>Haris Ali Paracha</strong>, Fatima Orakzai, Afsheen Khalid, Dilawar Khan, Sumaira Johar &amp; Omar bin Samin</p>
+          <p class="pub-desc">A co-authored review of how protein structure prediction evolved from traditional computational methods — <strong>homology modelling and molecular dynamics</strong> — to modern <strong>machine learning and deep learning</strong> approaches. The paper examines <strong>protein language models, AlphaFold2 and RoseTTAFold</strong>, along with emerging <strong>reinforcement-learning</strong> methods for protein folding and design, the biological insights and computational innovations behind them, and the remaining challenges in computational biology.</p>
+          <div class="pub-keywords" aria-label="Keywords">
+            <span>Protein Structure Prediction</span><span>Deep Learning</span><span>AlphaFold</span>
+            <span>Reinforcement Learning</span><span>Protein Language Models</span><span>Computational Biology</span>
+          </div>
+        </div>
+        <div class="pub-cta">
+          <a class="btn btn-blue" href="https://journalofemergingtechnologyanddigitaltransformation.com/index.php/3/article/view/118" target="_blank" rel="noopener noreferrer" aria-label="Read the full paper on the journal website (opens in a new tab)">
+            Read the paper
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <small>Full text on the journal website</small>
+        </div>
+      </article>
     </div>
   </section>
 

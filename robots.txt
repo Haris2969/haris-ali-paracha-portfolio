@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haris2969.github.io/haris-ali-paracha-portfolio/sitemap.xml

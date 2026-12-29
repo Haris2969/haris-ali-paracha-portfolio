@@ -172,6 +172,21 @@
   .repo .thumb b{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;color:#fff}
   .repo .thumb span{font-size:.8rem;color:rgba(255,255,255,.78)}
 
+
+  /* uniform project image sizes */
+  .repo img.repo-img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:12px;border:1px solid var(--line);margin:2px 0;background:#0a1428}
+  .repo .thumb{height:auto;aspect-ratio:16/10}
+  .car-slide img{aspect-ratio:16/9;object-fit:contain;object-position:center;background:#0a1428}
+  @media (max-width:560px){
+    .dash{padding:16px}
+    .car-kpis{gap:8px}
+    .car-kpis .kpi{padding:9px 10px}
+    .car-kpis .kpi .v{font-size:1rem}
+    .car-kpis .kpi .l{font-size:.7rem}
+    .dash-head b{font-size:.86rem}
+    .dash-head span{font-size:.66rem}
+  }
+
   /* ---------- stats strip ---------- */
   .strip{border-bottom:1px solid var(--line);background:var(--bg-2)}
   .strip-in{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -504,7 +519,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
             <span class="cat">FEATURED · EXCEL · PORTFOLIO PROJECT</span>
           </div>
-          <img src="hotel-booking-excel-dashboard/dashboard-screenshot.svg" alt="Hotel booking cancellation dashboard with KPI cards and charts" style="width:100%;height:auto;border-radius:10px;margin:10px 0" loading="lazy" />
+          <img class="repo-img" src="hotel-booking-excel-dashboard/dashboard-screenshot.svg" alt="Hotel booking cancellation dashboard with KPI cards and charts" loading="lazy" />
           <h3>Hotel Booking Excel Dashboard</h3>
           <p>Part 1 of a two-part Excel project: 119,390 messy hotel bookings cleaned step by step in Excel (duplicates, blanks, dates, outliers) into a cancellation dashboard. Portfolio project on public Kaggle data (CC BY 4.0), not client work. Interactive dashboard: haris2969.github.io/haris-ali-paracha-portfolio/hotel-booking-dashboard.html</p>
           <div class="metrics">118,565 bookings analysed · 37.26% cancellation rate<br/>74,389 completed stays · €101.01 avg ADR · €25.99M est. room revenue</div>
@@ -517,7 +532,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
             <span class="cat">FEATURED · BI</span>
           </div>
-          <img src="https://raw.githubusercontent.com/Haris2969/Global-Electronics-Retailer-Analytics/main/Screenshots/Page%201%20Executive%20Sales%20Overview.PNG" alt="Global Electronics Retailer Power BI dashboard — executive sales overview page" style="width:100%;height:auto;border-radius:10px;margin:10px 0;border:1px solid var(--line,#223)" loading="lazy" />
+          <img class="repo-img" src="https://raw.githubusercontent.com/Haris2969/Global-Electronics-Retailer-Analytics/main/Screenshots/Page%201%20Executive%20Sales%20Overview.PNG" alt="Global Electronics Retailer Power BI dashboard — executive sales overview page" loading="lazy" />
           <h3>Global Electronics Retailer Analytics</h3>
           <p>End-to-end Business Analyst project on a global electronics retailer: six tables modelled in PostgreSQL, explored with SQL, and delivered as a three-page interactive Power BI report covering sales, products, customers and stores — including root-cause analysis of the ~49% sales drop in 2020 and management recommendations. Portfolio project on public data, not client work.</p>
           <div class="metrics">$55.76M sales · 62,884 transactions · 26,326 orders<br/>15,266 customers · 67 stores · 61% repeat rate · $2,117.80 avg order value</div>
@@ -530,7 +545,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
             <span class="cat">BI</span>
           </div>
-          <img src="https://raw.githubusercontent.com/Haris2969/Amazon-Sales-Performance-Analysis/main/Screenshots/1.OVERVIEW.PNG" alt="Amazon Sales Performance Power BI dashboard — overview page with sales KPIs, map and daily trend" style="width:100%;height:auto;border-radius:10px;margin:10px 0;border:1px solid var(--line,#223)" loading="lazy" />
+          <img class="repo-img" src="https://raw.githubusercontent.com/Haris2969/Amazon-Sales-Performance-Analysis/main/Screenshots/1.OVERVIEW.PNG" alt="Amazon Sales Performance Power BI dashboard — overview page with sales KPIs, map and daily trend" loading="lazy" />
           <h3>Amazon Sales Performance Analysis</h3>
           <p>Interactive four-page Power BI dashboard analysing Amazon fashion sales (31 Mar – 29 Jun 2022) by state, city, order status and product — headline KPIs and daily trend first, then an image-led product gallery, per-product drill-down and a hidden tooltip page, with findings and recommendations. Portfolio project, not client work.</p>
           <div class="metrics">120.30K total sales · ~1,320 avg daily sales<br/>Peak day 1,947 (early May 2022) · 13 order statuses tracked</div>
@@ -543,7 +558,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
             <span class="cat">BI</span>
           </div>
-          <img src="https://raw.githubusercontent.com/Haris2969/ShopNow-Business-Analysis/main/Screenshots/Executive-Sales-Overview.PNG" alt="ShopNow Sales and Customer Analytics Power BI dashboard — executive sales overview page" style="width:100%;height:auto;border-radius:10px;margin:10px 0;border:1px solid var(--line,#223)" loading="lazy" />
+          <img class="repo-img" src="https://raw.githubusercontent.com/Haris2969/ShopNow-Business-Analysis/main/Screenshots/Executive-Sales-Overview.PNG" alt="ShopNow Sales and Customer Analytics Power BI dashboard — executive sales overview page" loading="lazy" />
           <h3>ShopNow Business Analysis</h3>
           <p>End-to-end Business Analysis case study: four relational tables (customers, orders, order items, products) analysed in PostgreSQL/SQL and delivered as a three-page Power BI management dashboard — executive overview, product &amp; customer analysis, and insights with recommendations. Small sample dataset, labelled honestly as portfolio work.</p>
           <div class="metrics">66.6K total sales · 10 orders · 7.4K avg order value<br/>Top product: Office Chair (~28K revenue)</div>

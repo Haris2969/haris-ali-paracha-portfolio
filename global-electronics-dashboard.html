@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Electronics Retailer Analytics — H. Consultation</title>
+<meta name="description" content="Interactive web recreation of Haris Ali Paracha's Power BI portfolio project: $55.76M sales, 26,326 orders, category and market analysis, and a 2020 root-cause investigation.">
+<style>
+:root{
+  --bg:#eef6f3; --surface:#ffffff; --surface2:#f4faf8; --ink:#12312c; --muted:#5b7670;
+  --teal:#0f766e; --teal2:#0d9488; --emerald:#10b981; --cyan:#0891b2; --mint:#ccfbf1;
+  --line:#dcebe6; --amber:#d97706; --rose:#e11d48; --radius:20px;
+  --shadow:0 10px 30px rgba(15,118,110,.10),0 2px 8px rgba(18,49,44,.05);
+  --shadow-lg:0 20px 45px rgba(15,118,110,.16),0 4px 14px rgba(18,49,44,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -80px,rgba(16,185,129,.20),transparent 60%),
+    radial-gradient(800px 460px at -10% 10%,rgba(8,145,178,.16),transparent 60%),
+    linear-gradient(180deg,#f3faf7 0%,var(--bg) 45%,#e8f3ef 100%);
+  color:var(--ink);line-height:1.55;overflow-x:hidden;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 56px;width:100%}
+
+/* ---------- Header ---------- */
+header{padding:26px 0 8px}
+.topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo{width:52px;height:52px;flex:0 0 52px;border-radius:15px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--teal),var(--emerald) 60%,#34d399);box-shadow:var(--shadow-lg);
+  font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand h2{font-size:21px;letter-spacing:.2px;line-height:1.15}
+.brand p{color:var(--muted);font-size:13px}
+.mentor{font-size:13px;color:var(--muted);background:rgba(255,255,255,.75);border:1px solid var(--line);
+  padding:9px 14px;border-radius:999px;box-shadow:var(--shadow)}
+.mentor strong{color:var(--ink)}
+.hero{margin-top:26px;background:linear-gradient(120deg,#0b3f3a,#0f766e 52%,#059669);
+  color:#fff;border-radius:28px;padding:38px 40px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(153,246,228,.45),transparent 65%)}
+.hero .eyebrow{text-transform:uppercase;letter-spacing:2.2px;font-size:12px;font-weight:700;color:#99f6e4}
+.hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;margin:10px 0 12px;max-width:820px;position:relative;z-index:1}
+.hero p.lede{max-width:780px;color:#d7f5ec;font-size:16.5px;position:relative;z-index:1}
+.hero .honest{margin-top:18px;display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(204,251,241,.45);
+  padding:9px 14px;border-radius:12px;font-size:13.5px;color:#ecfdf5;position:relative;z-index:1}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .15s,box-shadow .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-light{background:#fff;color:var(--teal)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative;z-index:1}
+.chip{font-size:12.5px;font-weight:700;letter-spacing:.4px;padding:6px 12px;border-radius:999px;
+  background:rgba(6,40,36,.35);color:#a7f3d0;border:1px solid rgba(167,243,208,.35)}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 20px;background:rgba(255,255,255,.8);
+  border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:var(--shadow);width:fit-content;max-width:100%}
+.tab{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14.5px;color:var(--muted);
+  background:transparent;padding:10px 20px;border-radius:999px;transition:all .18s;white-space:nowrap}
+.tab:hover{color:var(--teal)}
+.tab.active{background:linear-gradient(120deg,var(--teal),var(--emerald));color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.35)}
+.panel{display:none;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Bento / cards ---------- */
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:18px;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.kpi{color:#fff;border:0;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-46px;bottom:-60px;width:150px;height:150px;border-radius:50%;
+  background:rgba(255,255,255,.14)}
+.kpi.g1{background:linear-gradient(130deg,#0f766e,#10b981)}
+.kpi.g2{background:linear-gradient(130deg,#0e7490,#06b6d4)}
+.kpi.g3{background:linear-gradient(130deg,#047857,#34d399)}
+.kpi.g4{background:linear-gradient(130deg,#115e59,#0d9488 55%,#2dd4bf)}
+.kpi .icon{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.20);
+  display:grid;place-items:center;margin-bottom:12px}
+.kpi .icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi .label{color:#d9fbef}
+.kpi .value{font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;margin:4px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .note{font-size:13px;color:#e6fff6;position:relative;z-index:1}
+.spark{margin-top:12px;position:relative;z-index:1}
+.spark svg{width:100%;height:34px;display:block}
+.spark polyline{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.spark polygon{fill:rgba(255,255,255,.20)}
+.spark-cap{font-size:11px;color:#d9fbef;letter-spacing:.4px}
+.mini-grid{grid-template-columns:repeat(4,1fr);margin-top:16px}
+.mini{text-align:left}
+.mini .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.mini .value{font-size:27px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.2}
+.mini .note{font-size:13px;color:var(--muted)}
+.two{grid-template-columns:1.65fr 1fr;margin-top:16px}
+.two-even{grid-template-columns:1fr 1fr;margin-top:16px}
+.three{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.full{margin-top:16px}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--teal);margin-bottom:10px}
+.badge.rose{background:#ffe4e6;color:var(--rose)}
+.badge.amber{background:#fef3c7;color:var(--amber)}
+
+/* ---------- Year selector + yearly chart ---------- */
+.year-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.year-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);cursor:pointer;
+  font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;transition:all .15s}
+.year-btn:hover{border-color:var(--teal2);color:var(--teal)}
+.year-btn.active{background:linear-gradient(120deg,var(--teal),var(--emerald));color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px rgba(15,118,110,.32)}
+.year-context{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;background:var(--surface2);
+  border:1px dashed #bfe3d9;border-radius:14px;padding:13px 17px;margin:14px 0 6px}
+.year-context .big{font-size:26px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.year-context .ctx{font-size:14px;color:var(--muted)}
+.year-context .ctx strong{color:var(--ink)}
+.chart{display:flex;align-items:flex-end;gap:clamp(8px,2.4vw,26px);height:270px;padding:34px 6px 0;
+  border-bottom:2px solid var(--line)}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;cursor:pointer}
+.bar-val{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{width:min(64px,86%);border-radius:12px 12px 4px 4px;min-height:6px;position:relative;
+  background:linear-gradient(180deg,#5eead4,#14b8a6);opacity:.55;transition:all .25s}
+.bar-col:hover .bar{opacity:.85}
+.bar-col.selected .bar{opacity:1;background:linear-gradient(180deg,#34d399,#0f766e);
+  box-shadow:0 10px 22px rgba(15,118,110,.35)}
+.bar-col.selected .bar-val{color:var(--teal)}
+.bar-col.partial .bar{background:repeating-linear-gradient(45deg,#99f6e4 0 8px,#5eead4 8px 16px)}
+.axis{display:flex;gap:clamp(8px,2.4vw,26px);padding:9px 6px 0}
+.axis span{flex:1;text-align:center;font-size:13px;font-weight:700;color:var(--muted);min-width:0}
+.axis span.selected{color:var(--teal)}
+.chart-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* ---------- Horizontal bars ---------- */
+.hbar-row{display:grid;grid-template-columns:minmax(118px,168px) 1fr 108px;gap:12px;align-items:center;padding:8px 0}
+.hbar-row .name{font-size:14px;font-weight:600;min-width:0}
+.hbar-track{background:#e6f2ee;border-radius:999px;height:22px;overflow:hidden}
+.hbar{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--emerald));
+  transition:width .8s cubic-bezier(.22,1,.36,1);min-width:3px}
+.hbar.alt{background:linear-gradient(90deg,#0e7490,#22d3ee)}
+.hbar.grey{background:linear-gradient(90deg,#94a8a2,#c3d4ce)}
+.hbar-row .val{font-size:13.5px;font-weight:800;color:var(--teal);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbar-row:hover .name{color:var(--teal)}
+.donut-wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.donut{width:190px;height:190px;flex:0 0 auto;margin:0 auto}
+.legend{flex:1;min-width:min(230px,100%)}
+.legend li{list-style:none;display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;border-bottom:1px solid var(--surface2)}
+.legend li:last-child{border-bottom:0}
+.dot{width:13px;height:13px;border-radius:4px;flex:0 0 13px}
+.legend .pct{margin-left:auto;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+
+/* ---------- Diverging bars ---------- */
+.div-row{display:grid;grid-template-columns:minmax(104px,150px) 1fr 64px;gap:12px;align-items:center;padding:7px 0}
+.div-row .name{font-size:14px;font-weight:600;min-width:0}
+.div-track{position:relative;height:24px;background:linear-gradient(90deg,#fff1f2 0 50%,#ecfdf5 50% 100%);border-radius:8px}
+.div-track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#b9d6cd;border-radius:2px}
+.div-bar{position:absolute;top:3px;height:18px;border-radius:6px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.div-bar.neg{right:50%;background:linear-gradient(90deg,#fb7185,#e11d48)}
+.div-bar.pos{left:50%;background:linear-gradient(90deg,#10b981,#34d399)}
+.div-row .val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.div-row .val.neg{color:var(--rose)} .div-row .val.pos{color:#059669}
+.div-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);padding:4px 76px 0 162px}
+
+/* ---------- Insights / tables / footer ---------- */
+.insight .num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--teal),var(--emerald));margin-bottom:12px}
+.insight h4{font-size:16px;margin-bottom:6px}
+.insight p{font-size:14px;color:var(--muted)}
+.insight p strong{color:var(--ink)}
+.big-stat{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.big-stat.rose{color:var(--rose)} .big-stat.teal{color:var(--teal)}
+.arrow-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;margin:8px 0}
+.arrow-line .from,.arrow-line .to{font-weight:800;font-variant-numeric:tabular-nums}
+.arrow-line .arr{color:var(--rose);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+tr:last-child td{border-bottom:0}
+.method{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.method code{background:var(--surface2);border:1px solid var(--line);padding:7px 13px;border-radius:10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:var(--teal);font-weight:700}
+footer{margin-top:38px;background:#0b3f3a;color:#d7f5ec;border-radius:24px;padding:30px 34px;box-shadow:var(--shadow-lg)}
+footer h3{color:#fff;font-size:18px;margin-bottom:4px}
+footer p{font-size:13.5px;color:#a7d8cc;max-width:760px}
+.socials{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.socials a{color:#ecfdf5;border:1px solid rgba(167,243,208,.4);padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;transition:background .15s}
+.socials a:hover{background:rgba(16,185,129,.25);text-decoration:none}
+.foot-note{margin-top:18px;font-size:12.5px;color:#7fb8a9}
+#tooltip{position:fixed;pointer-events:none;background:#0b3f3a;color:#ecfdf5;font-size:13px;font-weight:600;
+  padding:8px 12px;border-radius:10px;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .12s;z-index:50;max-width:260px}
+
+@media (max-width:1020px){
+  .kpis,.mini-grid{grid-template-columns:repeat(2,1fr)}
+  .two,.two-even,.three{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px 40px}
+  .hero{padding:28px 22px;border-radius:22px}
+  .kpis,.mini-grid{grid-template-columns:1fr}
+  .tabs{width:100%;border-radius:20px}
+  .tab{flex:1;padding:10px 6px;font-size:13px;white-space:normal;text-align:center}
+  .hbar-row{grid-template-columns:minmax(92px,118px) 1fr 86px;gap:8px}
+  .hbar-row .name{font-size:13px}
+  .div-row{grid-template-columns:minmax(84px,104px) 1fr 54px;gap:8px}
+  .div-scale{padding:4px 62px 0 112px}
+  .chart{height:230px}
+  .bar-val{font-size:11.5px}
+  .card{padding:18px}
+  footer{padding:24px 20px}
+  .mentor{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">H.</div>
+      <div>
+        <h2>H. Consultation</h2>
+        <p>Business &amp; data analytics for better decisions</p>
+      </div>
+    </div>
+    <div class="mentor">Your Mentor: <strong>Haris Ali Paracha</strong> — Business Analyst | Data Analyst, Founder, H. Consultation</div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Portfolio Project · Power BI Analytics</div>
+    <h1>Global Electronics Retailer Analytics</h1>
+    <p class="lede">How did a global electronics retailer reach <strong>$55.76M</strong> in sales — and why did sales then
+      fall by roughly half in 2020? This dashboard explores 62,884 sales rows across 67 stores, the categories and
+      markets that drive revenue, and a root-cause investigation of the 2020 collapse.</p>
+    <div class="honest">Interactive web recreation of my Power BI portfolio project, built from the project's verified results. This is portfolio work, not a paid client engagement.</div>
+    <div class="hero-links">
+      <a class="btn btn-light" href="https://github.com/Haris2969/Global-Electronics-Retailer-Analytics" target="_blank" rel="noopener">View GitHub repo ↗</a>
+      <a class="btn btn-ghost" href="https://haris2969.github.io/haris-ali-paracha-portfolio/" target="_blank" rel="noopener">View my portfolio ↗</a>
+    </div>
+    <div class="stack" aria-label="Tools used">
+      <span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">DAX</span>
+      <span class="chip">Revenue = Quantity × Unit Price USD</span>
+    </div>
+  </section>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Dashboard views">
+  <button class="tab active" role="tab" data-panel="panel-overview" aria-selected="true">Overview</button>
+  <button class="tab" role="tab" data-panel="panel-markets" aria-selected="false">Categories &amp; Markets</button>
+  <button class="tab" role="tab" data-panel="panel-rootcause" aria-selected="false">2020 Root Cause</button>
+</nav>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="panel active" id="panel-overview" role="tabpanel">
+  <div class="grid kpis">
+    <article class="card kpi g1">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6.5c-.8-1.4-2.7-2-5-2-3 0-5 1.3-5 3.2 0 4.4 10 2.3 10 6.6 0 1.9-2.2 3.2-5 3.2-2.5 0-4.4-.9-5.2-2.4"/></svg></div>
+      <div class="label">Total Sales</div>
+      <div class="value" data-count="55.76" data-prefix="$" data-suffix="M" data-decimals="2">$55.76M</div>
+      <div class="note">Across 2016 – Feb 2021</div>
+      <div class="spark"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5 100,32 0,32"></polygon>
+        <polyline points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5"></polyline></svg>
+        <div class="spark-cap">Yearly sales trend 2016–2021 (2021 partial)</div></div>
+    </article>
+    <article class="card kpi g2">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
+      <div class="label">Orders</div>
+      <div class="value" data-count="26326" data-decimals="0">26,326</div>
+      <div class="note">62,884 transactions / sales rows</div>
+      <div class="spark"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5 100,32 0,32"></polygon>
+        <polyline points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5"></polyline></svg>
+        <div class="spark-cap">Yearly sales trend 2016–2021 (2021 partial)</div></div>
+    </article>
+    <article class="card kpi g3">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c1.8.7 2.9 2.2 3.2 4.7"/></svg></div>
+      <div class="label">Customers</div>
+      <div class="value" data-count="15266" data-decimals="0">15,266</div>
+      <div class="note">11,887 active customers · 77.88% purchase rate</div>
+      <div class="spark"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5 100,32 0,32"></polygon>
+        <polyline points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5"></polyline></svg>
+        <div class="spark-cap">Yearly sales trend 2016–2021 (2021 partial)</div></div>
+    </article>
+    <article class="card kpi g4">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+      <div class="label">Avg. Order Value</div>
+      <div class="value" data-count="2117.80" data-prefix="$" data-decimals="2">$2,117.80</div>
+      <div class="note">7.51 units per order on average</div>
+      <div class="spark"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5 100,32 0,32"></polygon>
+        <polyline points="0,20.1 20,19.4 40,11.8 60,4 80,16.8 100,28.5"></polyline></svg>
+        <div class="spark-cap">Yearly sales trend 2016–2021 (2021 partial)</div></div>
+    </article>
+  </div>
+
+  <div class="grid mini-grid">
+    <article class="card mini"><div class="label">Repeat Rate</div>
+      <div class="value" data-count="61.17" data-suffix="%" data-decimals="2">61.17%</div>
+      <div class="note">7,272 repeat customers</div></article>
+    <article class="card mini"><div class="label">Sales / Active Customer</div>
+      <div class="value" data-count="4690.46" data-prefix="$" data-decimals="2">$4,690.46</div>
+      <div class="note">2.21 orders per active customer</div></article>
+    <article class="card mini"><div class="label">Quantity Sold</div>
+      <div class="value" data-count="197757" data-decimals="0">197,757</div>
+      <div class="note">Units across all sales rows</div></article>
+    <article class="card mini"><div class="label">Stores · Products</div>
+      <div class="value"><span data-count="67" data-decimals="0">67</span> · <span data-count="25180" data-decimals="0">25,180</span></div>
+      <div class="note">67 stores · 25,180 products in range</div></article>
+  </div>
+
+  <div class="grid two">
+    <article class="card">
+      <span class="badge">Yearly Sales</span>
+      <h3>Growth to a 2019 peak — then a sharp 2020 fall</h3>
+      <p class="sub">Select a year to highlight it and see its context. 2021 covers January–February only, so it is not comparable with full years.</p>
+      <div class="year-row" id="yearRow" role="group" aria-label="Select year"></div>
+      <div class="year-context" id="yearContext" aria-live="polite"></div>
+      <div class="chart" id="yearChart"></div>
+      <div class="axis" id="yearAxis"></div>
+      <p class="chart-note">Hatched bar = partial year (2021, through February only). Hover or tap a bar for its value; click to select that year.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">Headline Findings</span>
+      <h3>What the data says</h3>
+      <p class="sub">The four findings that matter most.</p>
+      <div class="insight" style="margin-bottom:16px">
+        <h4>1 · A loyal, high-value base</h4>
+        <p><strong>61.17%</strong> of active customers bought more than once, and each active customer generated
+           <strong>$4,690.46</strong> in sales at a <strong>$2,117.80</strong> average order value.</p>
+      </div>
+      <div class="insight" style="margin-bottom:16px">
+        <h4>2 · Revenue is concentrated</h4>
+        <p>Computers alone are <strong>34.62%</strong> of sales, and the US plus Online together are
+           <strong>63.07%</strong> — strength, but also concentration risk.</p>
+      </div>
+      <div class="insight" style="margin-bottom:16px">
+        <h4>3 · 2019 was the peak</h4>
+        <p>Sales climbed from <strong>$6.95M</strong> (2016) to <strong>$18.26M</strong> (2019), then fell
+           <strong>~49%</strong> to <strong>$9.29M</strong> in 2020.</p>
+      </div>
+      <div class="insight">
+        <h4>4 · The drop was volume, not basket size</h4>
+        <p>Average order value barely moved in 2020 (<strong>~$2,167</strong> vs <strong>~$2,160</strong> in 2019, +0.3%) —
+           customers who bought still spent the same; far fewer orders were placed. See the 2020 Root Cause tab.</p>
+      </div>
+    </article>
+  </div>
+
+  <article class="card full">
+    <span class="badge">Verified KPI Table</span>
+    <h3>Every headline number, in one place</h3>
+    <p class="sub">All figures are the verified results reported in the original Power BI project. Revenue = Quantity × Unit Price USD.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Metric</th><th class="num">Value</th><th>Metric</th><th class="num">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Total sales</td><td class="num">$55.76M</td><td>Purchase rate</td><td class="num">77.88%</td></tr>
+        <tr><td>Orders</td><td class="num">26,326</td><td>Repeat customers</td><td class="num">7,272</td></tr>
+        <tr><td>Transactions / sales rows</td><td class="num">62,884</td><td>Repeat rate</td><td class="num">61.17%</td></tr>
+        <tr><td>Quantity sold</td><td class="num">197,757</td><td>Avg. orders / active customer</td><td class="num">2.21</td></tr>
+        <tr><td>Customers</td><td class="num">15,266</td><td>Sales / active customer</td><td class="num">$4,690.46</td></tr>
+        <tr><td>Active customers</td><td class="num">11,887</td><td>Stores</td><td class="num">67</td></tr>
+        <tr><td>Average order value</td><td class="num">$2,117.80</td><td>Products</td><td class="num">25,180</td></tr>
+        <tr><td>Avg. quantity / order</td><td class="num">7.51</td><td>Top 5 products share</td><td class="num">~$2.32M · 4.16%</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </article>
+</section>
+
+<!-- ================= CATEGORIES & MARKETS ================= -->
+<section class="panel" id="panel-markets" role="tabpanel">
+  <div class="grid two-even" style="margin-top:0">
+    <article class="card">
+      <span class="badge">Category Share</span>
+      <h3>Computers lead by a wide margin</h3>
+      <p class="sub">Share of the $55.76M total sales. Hover a bar for its value. “Other” is the computed remainder (100% − named categories).</p>
+      <div id="categoryBars"></div>
+      <p class="chart-note">Computers: <strong>$19.30M (34.62%)</strong> — more than the next category by over 15 points.
+        The top five categories together account for 87.39% of sales.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge">Category Mix</span>
+      <h3>Where each sales dollar comes from</h3>
+      <p class="sub">Same verified category shares, as a mix view.</p>
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Donut chart of category share: Computers 34.62 percent, Home Appliances 19.36 percent, Cameras and camcorders 11.69 percent, Cell phones 11.09 percent, TV and Video 10.63 percent, Other 12.61 percent">
+          <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e6f2ee" stroke-width="5.2"></circle>
+          <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#0f766e" stroke-width="5.2" stroke-dasharray="34.62 65.38" stroke-dashoffset="25" data-tip="Computers — 34.62% ($19.30M)"></circle>
+          <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#10b981" stroke-width="5.2" stroke-dasharray="19.36 80.64" stroke-dashoffset="-9.62" data-tip="Home Appliances — 19.36%"></circle>
+          <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#0891b2" stroke-width="5.2" stroke-dasharray="11.69 88.31" stroke-dashoffset="-28.98" data-tip="Cameras &amp; camcorders — 11.69%"></circle>
+          <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#2dd4bf" stroke-width="5.2" stroke-dasharray="11.09 88.91" stroke-dashoffset="-40.67" data-tip="Cell phones — 11.09%"></circle>
+          <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#6ee7b7" stroke-width="5.2" stroke-dasharray="10.63 89.37" stroke-dashoffset="-51.76" data-tip="TV &amp; Video — 10.63%"></circle>
+          <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#b9d6cd" stroke-width="5.2" stroke-dasharray="12.61 87.39" stroke-dashoffset="-62.39" data-tip="Other categories — 12.61% (remainder)"></circle>
+          <text x="21" y="20.2" text-anchor="middle" font-size="5.4" font-weight="800" fill="#12312c">$55.76M</text>
+          <text x="21" y="24.6" text-anchor="middle" font-size="2.7" fill="#5b7670">total sales</text>
+        </svg>
+        <ul class="legend">
+          <li><span class="dot" style="background:#0f766e"></span>Computers<span class="pct">34.62%</span></li>
+          <li><span class="dot" style="background:#10b981"></span>Home Appliances<span class="pct">19.36%</span></li>
+          <li><span class="dot" style="background:#0891b2"></span>Cameras &amp; camcorders<span class="pct">11.69%</span></li>
+          <li><span class="dot" style="background:#2dd4bf"></span>Cell phones<span class="pct">11.09%</span></li>
+          <li><span class="dot" style="background:#6ee7b7"></span>TV &amp; Video<span class="pct">10.63%</span></li>
+          <li><span class="dot" style="background:#b9d6cd"></span>Other<span class="pct">12.61%</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid two">
+    <article class="card">
+      <span class="badge">Market Share</span>
+      <h3>Two markets carry almost two-thirds of sales</h3>
+      <p class="sub">The US and the Online channel together are 63.07% of sales. “Other markets” is the computed remainder (100% − 63.07%).</p>
+      <div id="countryBars"></div>
+      <p class="chart-note">US: <strong>$23.76M (42.62%)</strong> · Online: <strong>$11.40M (20.45%)</strong> · Together: <strong>63.07%</strong>.
+        A shock to either one moves the whole business — exactly what 2020 tested.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge amber">Product Concentration</span>
+      <h3>Top 5 products</h3>
+      <p class="sub">Best sellers are mostly desktop PCs — consistent with Computers being the leading category.</p>
+      <div class="big-stat teal">~$2.32M</div>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px"><strong style="color:var(--ink)">4.16%</strong> of total sales
+        come from just the top 5 products, out of 25,180 products in the range. That is healthy breadth — no single
+        product can sink the business — but the desktop-PC strength inside Computers is worth protecting.</p>
+    </article>
+  </div>
+
+  <div class="grid three">
+    <article class="card insight"><div class="num">1</div>
+      <h4>Protect the Computers engine</h4>
+      <p>At <strong>34.62%</strong> of sales and with desktop PCs leading the top products, range, pricing and
+         availability in Computers deserve first call on inventory and marketing.</p></article>
+    <article class="card insight"><div class="num">2</div>
+      <h4>Grow the second tier</h4>
+      <p>Home Appliances (<strong>19.36%</strong>) is a clear second; Cameras &amp; camcorders (<strong>11.69%</strong>),
+         Cell phones (<strong>11.09%</strong>) and TV &amp; Video (<strong>10.63%</strong>) form a close chasing pack
+         where share can be won.</p></article>
+    <article class="card insight"><div class="num">3</div>
+      <h4>De-risk market concentration</h4>
+      <p>With the US + Online at <strong>63.07%</strong>, developing other markets — and keeping Online strong as a
+         hedge against store disruption — reduces single-market exposure.</p></article>
+  </div>
+</section>
+
+<!-- ================= 2020 ROOT CAUSE ================= -->
+<section class="panel" id="panel-rootcause" role="tabpanel">
+  <div class="grid three" style="margin-top:0">
+    <article class="card">
+      <span class="badge rose">The Collapse</span>
+      <h3>Orders: Feb → Apr 2020</h3>
+      <div class="arrow-line"><span class="from">1,124</span><span class="arr">→</span><span class="to">80</span></div>
+      <div class="big-stat rose">−92.9%</div>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px">Monthly orders fell from 1,124 in February 2020 to just 80 in April 2020.</p>
+    </article>
+    <article class="card">
+      <span class="badge rose">The Collapse</span>
+      <h3>Sales: Feb → Apr 2020</h3>
+      <div class="arrow-line"><span class="from">$2.23M</span><span class="arr">→</span><span class="to">$217.6K</span></div>
+      <div class="big-stat rose">−90.2%</div>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px">Monthly sales dropped from $2.23M to $217.6K in two months, driving the ~49% full-year decline (2019 $18.26M → 2020 $9.29M).</p>
+    </article>
+    <article class="card">
+      <span class="badge">The Key Clue</span>
+      <h3>Basket size did not fall</h3>
+      <div class="arrow-line"><span class="from">~$2,160</span><span class="arr" style="color:var(--teal)">→</span><span class="to">~$2,167</span></div>
+      <div class="big-stat teal">+0.3%</div>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px">Average order value was stable (2019 ~$2,160 vs 2020 ~$2,167).
+        Active customers fell only <strong style="color:var(--ink)">−10.8%</strong> in Mar–Apr 2020 — so this was an
+        order-volume / access shock, not customers spending less per order.</p>
+    </article>
+  </div>
+
+  <div class="grid two-even">
+    <article class="card">
+      <span class="badge rose">Market Change · Mar–Apr 2020</span>
+      <h3>Some markets crashed, others grew</h3>
+      <p class="sub">Change in Mar–Apr 2020. Several store markets fell hardest, while Online, the UK and Canada grew — a channel and geography split, not a uniform demand loss.</p>
+      <div id="marketChange"></div>
+      <div class="div-scale"><span>−80%</span><span>0%</span><span>+80%</span></div>
+    </article>
+
+    <article class="card">
+      <span class="badge amber">Category Change · 2020 Shock</span>
+      <h3>Home categories fell, personal tech rose</h3>
+      <p class="sub">Category change through the 2020 shock. Big-ticket home purchases were deferred, while cameras and phones — personal, work-from-home tech — grew.</p>
+      <div id="categoryChange"></div>
+      <div class="div-scale"><span>−80%</span><span>0%</span><span>+80%</span></div>
+    </article>
+  </div>
+
+  <article class="card full">
+    <span class="badge">Root-Cause Conclusion</span>
+    <h3>What actually caused the 2020 decline?</h3>
+    <p class="sub" style="max-width:900px">Putting the evidence together: orders collapsed (−92.9% Feb→Apr) while average order value
+      stayed flat (+0.3%) and active customers dipped only −10.8% (Mar–Apr). Markets dependent on physical stores
+      (Germany −72%, Australia −77%, Netherlands −78%) fell sharply, while Online (+20%), the UK (+31%) and Canada
+      (+45%) grew. The pattern points to a sudden loss of store access / footfall in early 2020 — customers could not
+      or did not visit stores — rather than weaker demand for the products themselves. Where an online or resilient
+      channel existed, sales held up or grew.</p>
+    <div class="grid three" style="margin-top:6px">
+      <article class="insight"><div class="num">1</div>
+        <h4>Make Online the shock absorber</h4>
+        <p>Online already delivers <strong>20.45%</strong> of sales and grew <strong>+20%</strong> in the shock.
+           Investing in e-commerce capacity, fulfilment and click-and-collect protects revenue when stores cannot trade.</p></article>
+      <article class="insight"><div class="num">2</div>
+        <h4>Rebalance category exposure</h4>
+        <p>Home Appliances fell <strong>−45%</strong> and Audio <strong>−35%</strong>, while Cameras rose
+           <strong>+34%</strong> and Cell phones <strong>+7%</strong>. Flexible inventory that can shift toward
+           personal / work-from-home tech softens category shocks.</p></article>
+      <article class="insight"><div class="num">3</div>
+        <h4>Win back the loyal base</h4>
+        <p>With a <strong>61.17%</strong> repeat rate and <strong>$4,690.46</strong> per active customer, reactivating
+           known customers is cheaper than acquiring new ones — targeted offers to the 11,887 active customers should
+           lead the recovery.</p></article>
+    </div>
+  </article>
+
+  <article class="card full">
+    <div class="method">
+      <div>
+        <span class="badge">Method</span>
+        <h3>How this analysis was built</h3>
+        <p class="sub" style="margin-bottom:0;max-width:640px">Original project: PostgreSQL / SQL for querying and preparation,
+          Power BI with DAX measures for the dashboard and KPIs. This page recreates the verified results interactively in the browser.</p>
+      </div>
+      <code>Revenue = Quantity × Unit Price USD</code>
+    </div>
+  </article>
+</section>
+
+<footer>
+  <h3>H. Consultation</h3>
+  <p>Your Mentor: Haris Ali Paracha — Business Analyst | Data Analyst, Founder, H. Consultation.
+     Interactive web recreation of my Power BI portfolio project, built from the project's verified results.
+     Portfolio work — not a paid client engagement.</p>
+  <div class="socials">
+    <a href="https://www.youtube.com/@HConsultationData" target="_blank" rel="noopener">YouTube @HConsultationData</a>
+    <a href="https://www.facebook.com/HConsultationData/" target="_blank" rel="noopener">Facebook @HConsultationData</a>
+    <a href="https://www.linkedin.com/in/haris-ali-paracha" target="_blank" rel="noopener">LinkedIn · haris-ali-paracha</a>
+    <a href="https://www.linkedin.com/company/h-consultation-data/" target="_blank" rel="noopener">LinkedIn · H. Consultation</a>
+    <a href="https://github.com/Haris2969" target="_blank" rel="noopener">GitHub Haris2969</a>
+    <a href="https://www.fiverr.com/harisparacha1" target="_blank" rel="noopener">Fiverr harisparacha1</a>
+    <a href="https://haris2969.github.io/haris-ali-paracha-portfolio/" target="_blank" rel="noopener">Portfolio</a>
+  </div>
+  <p class="foot-note">Source project: <a href="https://github.com/Haris2969/Global-Electronics-Retailer-Analytics" target="_blank" rel="noopener" style="color:#99f6e4">github.com/Haris2969/Global-Electronics-Retailer-Analytics</a>
+     · Stack: PostgreSQL / SQL / Power BI / DAX · Revenue = Quantity × Unit Price USD</p>
+</footer>
+</div>
+
+<div id="tooltip" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var tooltip = document.getElementById('tooltip');
+  function showTip(text, x, y){
+    tooltip.textContent = text;
+    tooltip.style.opacity = '1';
+    var w = tooltip.offsetWidth;
+    tooltip.style.left = Math.min(x + 14, window.innerWidth - w - 10) + 'px';
+    tooltip.style.top = (y + 16) + 'px';
+  }
+  function hideTip(){ tooltip.style.opacity = '0'; }
+  function bindTip(el, text){
+    el.addEventListener('mousemove', function(e){ showTip(text, e.clientX, e.clientY); });
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('click', function(e){ showTip(text, e.clientX, e.clientY); });
+    el.addEventListener('touchstart', function(e){
+      var t = e.touches[0]; showTip(text, t.clientX, t.clientY);
+    }, {passive:true});
+  }
+  document.querySelectorAll('[data-tip]').forEach(function(el){ bindTip(el, el.getAttribute('data-tip')); });
+
+  /* ---------- Tabs ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+      document.getElementById(tab.getAttribute('data-panel')).classList.add('active');
+      animateBars(document.getElementById(tab.getAttribute('data-panel')));
+      hideTip();
+    });
+  });
+
+  /* ---------- Animated counters ---------- */
+  function fmt(v, decimals){
+    return v.toLocaleString('en-US', {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+  }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var prefix = el.getAttribute('data-prefix') || '';
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduced){ el.textContent = prefix + fmt(target, decimals) + suffix; return; }
+    var start = null, dur = 1300;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + fmt(target * eased, decimals) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + fmt(target, decimals) + suffix;
+    }
+    requestAnimationFrame(step);
+  });
+
+  /* ---------- Yearly chart + selector ---------- */
+  var years = [
+    {year:'2016', sales:6.95,  label:'$6.95M',  share:'12.46%', change:'Baseline year in the dataset.', partial:false},
+    {year:'2017', sales:7.42,  label:'$7.42M',  share:'13.31%', change:'+6.8% vs 2016 — steady early growth.', partial:false},
+    {year:'2018', sales:12.79, label:'$12.79M', share:'22.94%', change:'+72.4% vs 2017 — the breakout year.', partial:false},
+    {year:'2019', sales:18.26, label:'$18.26M', share:'32.75%', change:'+42.8% vs 2018 — peak year, nearly a third of all sales.', partial:false},
+    {year:'2020', sales:9.29,  label:'$9.29M',  share:'16.66%', change:'−49.1% vs 2019 (~49% decline) — the shock year. See the 2020 Root Cause tab.', partial:false},
+    {year:'2021', sales:1.04,  label:'$1.04M',  share:'1.87%',  change:'Partial year — January to February only, not comparable with full years.', partial:true}
+  ];
+  var maxSales = 18.26;
+  var yearRow = document.getElementById('yearRow');
+  var yearChart = document.getElementById('yearChart');
+  var yearAxis = document.getElementById('yearAxis');
+  var yearContext = document.getElementById('yearContext');
+
+  years.forEach(function(d, i){
+    var btn = document.createElement('button');
+    btn.className = 'year-btn'; btn.textContent = d.year + (d.partial ? ' *' : '');
+    btn.setAttribute('aria-label', 'Select year ' + d.year + (d.partial ? ' (partial, through February)' : ''));
+    btn.addEventListener('click', function(){ selectYear(i); });
+    yearRow.appendChild(btn);
+
+    var col = document.createElement('div');
+    col.className = 'bar-col' + (d.partial ? ' partial' : '');
+    col.innerHTML = '<div class="bar-val">' + d.label + '</div>' +
+      '<div class="bar" style="height:' + Math.max(d.sales / maxSales * 100, 3) + '%"></div>';
+    col.addEventListener('click', function(){ selectYear(i); });
+    bindTip(col, d.year + (d.partial ? ' (Jan–Feb only)' : '') + ' sales: ' + d.label + ' · ' + d.share + ' of total');
+    yearChart.appendChild(col);
+
+    var ax = document.createElement('span');
+    ax.textContent = d.year + (d.partial ? ' *' : '');
+    yearAxis.appendChild(ax);
+  });
+
+  function selectYear(i){
+    var d = years[i];
+    yearRow.querySelectorAll('.year-btn').forEach(function(b, j){ b.classList.toggle('active', j === i); });
+    yearChart.querySelectorAll('.bar-col').forEach(function(c, j){ c.classList.toggle('selected', j === i); });
+    yearAxis.querySelectorAll('span').forEach(function(s, j){ s.classList.toggle('selected', j === i); });
+    yearContext.innerHTML =
+      '<span class="big">' + d.label + '</span>' +
+      '<span class="ctx"><strong>' + d.year + (d.partial ? ' (partial — through February only)' : '') + '</strong> · ' +
+      d.share + ' of the $55.76M total</span>' +
+      '<span class="ctx">' + d.change + '</span>';
+  }
+  selectYear(3); /* default: 2019 peak */
+
+  /* ---------- Horizontal share bars ---------- */
+  function shareBars(elId, rows, max){
+    var host = document.getElementById(elId);
+    rows.forEach(function(r){
+      var row = document.createElement('div');
+      row.className = 'hbar-row';
+      row.innerHTML = '<div class="name">' + r.name + '</div>' +
+        '<div class="hbar-track"><div class="hbar ' + (r.cls || '') + '" data-w="' + (r.pct / max * 100) + '" style="width:0%"></div></div>' +
+        '<div class="val">' + r.display + '</div>';
+      bindTip(row, r.tip);
+      host.appendChild(row);
+    });
+  }
+  shareBars('categoryBars', [
+    {name:'Computers', pct:34.62, display:'34.62%', tip:'Computers — $19.30M · 34.62% of sales'},
+    {name:'Home Appliances', pct:19.36, display:'19.36%', tip:'Home Appliances — 19.36% of sales'},
+    {name:'Cameras & camcorders', pct:11.69, display:'11.69%', cls:'alt', tip:'Cameras & camcorders — 11.69% of sales'},
+    {name:'Cell phones', pct:11.09, display:'11.09%', cls:'alt', tip:'Cell phones — 11.09% of sales'},
+    {name:'TV & Video', pct:10.63, display:'10.63%', cls:'alt', tip:'TV & Video — 10.63% of sales'},
+    {name:'Other', pct:12.61, display:'12.61%', cls:'grey', tip:'Other categories — 12.61% (computed remainder)'}
+  ], 34.62);
+
+  shareBars('countryBars', [
+    {name:'United States', pct:42.62, display:'42.62%', tip:'United States — $23.76M · 42.62% of sales'},
+    {name:'Online', pct:20.45, display:'20.45%', tip:'Online channel — $11.40M · 20.45% of sales'},
+    {name:'Other markets', pct:36.93, display:'36.93%', cls:'grey', tip:'Other markets — 36.93% (computed remainder: 100% − 63.07%)'}
+  ], 42.62);
+
+  /* ---------- Diverging change bars ---------- */
+  function diverging(elId, rows){
+    var host = document.getElementById(elId);
+    rows.forEach(function(r){
+      var row = document.createElement('div');
+      row.className = 'div-row';
+      var neg = r.value < 0;
+      var w = Math.abs(r.value) / 80 * 50; /* scale: ±80% fills half the track */
+      row.innerHTML = '<div class="name">' + r.name + '</div>' +
+        '<div class="div-track"><div class="div-bar ' + (neg ? 'neg' : 'pos') + '" data-w="' + w + '" style="width:0%"></div></div>' +
+        '<div class="val ' + (neg ? 'neg' : 'pos') + '">' + (neg ? '−' : '+') + Math.abs(r.value) + '%</div>';
+      bindTip(row, r.tip);
+      host.appendChild(row);
+    });
+  }
+  diverging('marketChange', [
+    {name:'Netherlands', value:-78, tip:'Netherlands — −78% in Mar–Apr 2020'},
+    {name:'Australia', value:-77, tip:'Australia — −77% in Mar–Apr 2020'},
+    {name:'Germany', value:-72, tip:'Germany — −72% in Mar–Apr 2020'},
+    {name:'Online', value:20, tip:'Online — +20% in Mar–Apr 2020'},
+    {name:'United Kingdom', value:31, tip:'United Kingdom — +31% in Mar–Apr 2020'},
+    {name:'Canada', value:45, tip:'Canada — +45% in Mar–Apr 2020'}
+  ]);
+  diverging('categoryChange', [
+    {name:'Home Appliances', value:-45, tip:'Home Appliances — −45% through the 2020 shock'},
+    {name:'Audio', value:-35, tip:'Audio — −35% through the 2020 shock'},
+    {name:'Cell phones', value:7, tip:'Cell phones — +7% through the 2020 shock'},
+    {name:'Cameras', value:34, tip:'Cameras — +34% through the 2020 shock'}
+  ]);
+
+  /* ---------- Animate bars when a panel becomes visible ---------- */
+  function animateBars(scope){
+    (scope || document).querySelectorAll('.hbar[data-w], .div-bar[data-w]').forEach(function(bar){
+      requestAnimationFrame(function(){ bar.style.width = bar.getAttribute('data-w') + '%'; });
+    });
+  }
+  animateBars(document);
+})();
+</script>
+</body>
+</html>

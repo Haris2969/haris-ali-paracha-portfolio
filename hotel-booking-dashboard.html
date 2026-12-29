@@ -5,32 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hotel Booking Demand — Dashboard | H. Consultation</title>
 <style>
-  :root{--navy:#04122B;--blue:#1473E6;--sky:#60C8FF;--gold:#F5B731;--light:#EAF2FC;--grey:#5A6B82;--line:#C9D6E8}
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F4F8FE;color:var(--navy)}
-  header{background:var(--navy);color:#fff;padding:22px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-  header img{width:76px;height:76px;border-radius:10px;background:#fff}
-  header h1{margin:0;font-size:clamp(24px,4vw,38px);line-height:1.1}
-  header .sub{color:var(--sky);font-size:clamp(14px,2vw,18px);margin-top:6px}
-  header .src{color:#C9D6E8;font-size:13px;margin-top:6px;max-width:900px}
-  main{max-width:1440px;margin:0 auto;padding:20px 22px 30px}
-  .filters{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:16px;flex-wrap:wrap;align-items:end}
-  .filters label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
-  select{font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);min-width:170px}
-  button{font-size:15px;font-weight:700;padding:10px 18px;border:0;border-radius:8px;background:var(--gold);color:var(--navy);cursor:pointer}
-  .showing{margin:14px 2px 0;font-size:15px;color:var(--grey)} .showing strong{color:var(--navy)}
+  :root{--navy:#04122B;--ink:#020A1C;--blue:#1473E6;--sky:#60C8FF;--cyan:#22D3EE;--gold:#F5B731;--violet:#7C6CFF;--text:#EAF2FC;--muted:#9FB4D0;--line:rgba(120,170,255,.18);--glass:rgba(13,32,64,.66);--glass2:rgba(10,24,52,.82)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:
+    radial-gradient(900px 500px at 85% -5%,rgba(20,115,230,.45),transparent 60%),
+    radial-gradient(700px 420px at -10% 20%,rgba(34,211,238,.22),transparent 55%),
+    radial-gradient(800px 600px at 50% 115%,rgba(124,108,255,.20),transparent 60%),
+    linear-gradient(180deg,#04122B 0%,#020A1C 55%,#030E24 100%);min-height:100vh}
+  header{max-width:1440px;margin:0 auto;padding:34px 22px 6px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  header img{width:78px;height:78px;border-radius:20px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.15);flex:0 0 auto}
+  header h1{margin:0;font-size:clamp(27px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:850;background:linear-gradient(92deg,#fff 20%,#9AD7FF 65%,#F5B731 110%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  header .sub{color:var(--sky);font-size:clamp(14px,2vw,18px);margin-top:8px;font-weight:600}
+  header .src{color:var(--muted);font-size:13px;margin-top:7px;max-width:920px;line-height:1.55}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badge{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(20,115,230,.16);color:#BFE0FF;backdrop-filter:blur(8px)}
+  .badge.gold{background:rgba(245,183,49,.16);color:#FFD97A;border-color:rgba(245,183,49,.35)}
+  main{max-width:1440px;margin:0 auto;padding:18px 22px 34px}
+  .filters,.panel,footer,.insights{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(14px)}
+  .filters{padding:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+  .filters label{display:flex;flex-direction:column;gap:7px;font-size:11.5px;font-weight:800;color:var(--sky);text-transform:uppercase;letter-spacing:.08em;flex:1 1 160px}
+  select{font-size:15.5px;padding:11px 13px;border:1px solid rgba(120,170,255,.35);border-radius:13px;background:rgba(4,18,43,.85);color:#fff;width:100%;outline:none;transition:.2s}
+  select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+  button{font-size:15px;font-weight:800;padding:12px 20px;border:0;border-radius:13px;background:linear-gradient(135deg,#FFD97A,#F5B731 55%,#E8940A);color:#231600;cursor:pointer;box-shadow:0 10px 26px rgba(245,183,49,.35);transition:.2s;flex:0 1 auto}
+  button:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(245,183,49,.45)}
+  .showing{margin:16px 4px 0;font-size:15px;color:var(--muted)} .showing strong{color:#fff}
   .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:16px 0}
-  .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:16px 12px;text-align:center}
-  .card .label{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
-  .card .value{font-size:clamp(22px,2.6vw,32px);font-weight:800;margin:8px 0 4px;white-space:nowrap}
-  .card .note{font-size:12.5px;color:var(--grey)}
-  .insights{background:#FFF3CD;border:1px solid #F0D48A;border-radius:12px;padding:14px 18px;font-size:15.5px;line-height:1.55}
+  .card{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px 12px;border:1px solid var(--line);box-shadow:0 20px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .25s,box-shadow .25s;animation:rise .7s both}
+  .card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(6){animation-delay:.3s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-4px);box-shadow:0 28px 56px rgba(0,0,0,.5)}
+  .card::after{content:"";position:absolute;inset:auto -30% -55% auto;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
+  .card.c1{background:linear-gradient(145deg,#0B3B8F,#1473E6 60%,#22A7EE)}
+  .card.c2{background:linear-gradient(145deg,#7A1E4F,#C2185B 55%,#F0447C)}
+  .card.c3{background:linear-gradient(145deg,#065F46,#0E9F6E 55%,#2BD98F)}
+  .card.c4{background:linear-gradient(145deg,#4C1D95,#7C6CFF 55%,#A78BFA)}
+  .card.c5{background:linear-gradient(145deg,#8A5A00,#E8940A 55%,#F5B731)}
+  .card.c6{background:linear-gradient(145deg,#0E4A5E,#0891B2 55%,#22D3EE)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card .label{font-size:11px;font-weight:850;color:rgba(255,255,255,.88);text-transform:uppercase;letter-spacing:.07em;line-height:1.3}
+  .card .icon{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+  .card .icon svg{width:19px;height:19px}
+  .card .value{font-size:clamp(21px,2.35vw,31px);font-weight:850;margin:10px 0 3px;white-space:nowrap;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .card .note{font-size:12px;color:rgba(255,255,255,.82)}
+  .card .spark{margin-top:8px;height:30px}
+  .card .spark svg{width:100%;height:30px;display:block}
+  .insights{padding:18px 20px;font-size:15.5px;line-height:1.65;color:#DCE9FA;border-left:5px solid var(--gold)}
+  .insights strong{color:#FFD97A}
   .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 8px}
-  .panel h2{margin:0;font-size:19px} .panel p{margin:5px 0 4px;color:var(--grey);font-size:13.5px}
+  .panel{padding:20px 20px 10px;transition:transform .25s,border-color .25s}
+  .panel:hover{transform:translateY(-3px);border-color:rgba(96,200,255,.45)}
+  .panel h2{margin:0;font-size:19px;letter-spacing:-.01em;color:#fff}
+  .panel p{margin:6px 0 4px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .panel ol{color:#DCE9FA}
+  .panel code{background:rgba(96,200,255,.14);color:#9AD7FF;padding:1px 6px;border-radius:6px;font-size:.92em;word-break:break-word}
   svg{width:100%;height:auto;display:block}
-  footer{margin-top:18px;color:var(--grey);font-size:13.5px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  @media(max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}}
-  @media(max-width:560px){.cards{grid-template-columns:repeat(2,1fr)}select{min-width:140px;width:100%}.filters label{flex:1 1 140px}}
+  footer{margin-top:16px;color:var(--muted);font-size:13.5px;line-height:1.65;padding:18px 20px}
+  footer strong{color:#DCE9FA}
+  @media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}}
+  @media(max-width:600px){
+    header{padding:24px 16px 2px;gap:14px} header img{width:60px;height:60px;border-radius:16px}
+    main{padding:14px 14px 26px}
+    .cards{grid-template-columns:repeat(2,1fr);gap:11px}
+    .card{padding:15px 13px 10px;border-radius:17px}
+    .card .value{font-size:20px}
+    .filters label{flex:1 1 42%} button{flex:1 1 100%}
+    .panel{padding:16px 14px 8px;border-radius:17px}
+    .insights,footer{padding:15px 16px}
+  }
+  @media(max-width:380px){.cards{grid-template-columns:1fr 1fr}.card .value{font-size:18px}.card .label{font-size:10px}}
 </style>
 </head>
 <body>
@@ -41,6 +84,7 @@
     <div class="sub">Two Portuguese hotels &bull; arrivals 1 Jul 2015 – 31 Aug 2017 &bull; 118,565 analysis-ready bookings</div>
     <div class="src">H. Consultation &bull; Portfolio / sample project (not client work) &bull; Source: Kaggle “Hotel booking demand”
       (Jesse Mostipak, CC BY 4.0); originally Antonio, Almeida &amp; Nunes, Data in Brief 2019. Use the filters — every KPI card and chart updates.</div>
+    <div class="badges"><span class="badge gold">Portfolio project</span><span class="badge">Excel · KPI dashboard</span><span class="badge">118,565 bookings</span><span class="badge">Kaggle · CC BY 4.0</span></div>
   </div>
 </header>
 <main>
@@ -58,13 +102,13 @@
   <p class="showing" id="showing"></p>
 
   <section class="cards">
-    <div class="card"><div class="label">Total bookings</div><div class="value" id="k-bookings">—</div><div class="note">analysis-ready rows</div></div>
-    <div class="card"><div class="label">Cancellation rate</div><div class="value" id="k-cancel">—</div><div class="note" id="k-cancel-note">canceled incl. no-shows</div></div>
-    <div class="card"><div class="label">Completed stays</div><div class="value" id="k-completed">—</div><div class="note">checked out</div></div>
-    <div class="card"><div class="label">Avg ADR (completed)</div><div class="value" id="k-adr">—</div><div class="note">median €93.39 overall</div></div>
-    <div class="card"><div class="label">Est. room revenue</div><div class="value" id="k-revenue">—</div><div class="note">completed stays only</div></div>
-    <div class="card"><div class="label">Avg lead time</div><div class="value" id="k-lead">—</div><div class="note">booking → arrival</div></div>
-  </section>
+    <div class="card c1"><div class="top"><div class="label">Total bookings</div><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div><div class="value" id="k-bookings">—</div><div class="note">analysis-ready rows</div><div class="spark" id="s-bookings" aria-hidden="true"></div></div>
+    <div class="card c2"><div class="top"><div class="label">Cancellation rate</div><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div><div class="value" id="k-cancel">—</div><div class="note" id="k-cancel-note">canceled incl. no-shows</div><div class="spark" id="s-cancel" aria-hidden="true"></div></div>
+    <div class="card c3"><div class="top"><div class="label">Completed stays</div><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="value" id="k-completed">—</div><div class="note">checked out</div><div class="spark" id="s-completed" aria-hidden="true"></div></div>
+    <div class="card c4"><div class="top"><div class="label">Avg ADR (completed)</div><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" transform="translate(-1 0)"/></svg></div></div><div class="value" id="k-adr">—</div><div class="note">median €93.39 overall</div><div class="spark" id="s-adr" aria-hidden="true"></div></div>
+    <div class="card c5"><div class="top"><div class="label">Est. room revenue</div><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M15.5 8.5A4.5 4.5 0 1 0 15.5 15.5M6 10h6M6 14h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div><div class="value" id="k-revenue">—</div><div class="note">completed stays only</div><div class="spark" id="s-revenue" aria-hidden="true"></div></div>
+    <div class="card c6"><div class="top"><div class="label">Avg lead time</div><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div><div class="value" id="k-lead">—</div><div class="note">booking → arrival</div><div class="spark" id="s-lead" aria-hidden="true"></div></div>
+    </section>
 
   <section class="insights"><strong>Key insights (all data):</strong> the longer guests book ahead, the more they cancel — 9.7% within a week of arrival
     vs 67.7% at 365+ days. Groups cancel most (61.2%); Direct bookings cancel least of the large segments (15.5%). City Hotel cancels far more than
@@ -157,21 +201,25 @@ function chart(el, cats, bars, barFmt, opts){
   const bMax=Math.max(...bars,0)*1.15||1;
   const lMax=opts.line?Math.max(...opts.line.values.filter(v=>v!==null),0)*1.2||1:1;
   const n=cats.length, slot=pw/n, bw=Math.min(56,slot*0.62);
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.title||"chart"}">`;
+  const gid="g"+Math.random().toString(36).slice(2,8);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.title||"chart"}"><defs>
+    <linearGradient id="${gid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60C8FF"/><stop offset="1" stop-color="#1473E6"/></linearGradient>
+    <linearGradient id="${gid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD97A"/><stop offset="1" stop-color="#E8940A"/></linearGradient>
+    <linearGradient id="${gid}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#3B2E8F"/></linearGradient></defs>`;
   for(let i=0;i<=4;i++){
     const y=T+ph-(ph*i/4);
-    s+=`<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="#E3ECF7"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#5A6B82">${barFmt(bMax*i/4)}</text>`;
-    if(opts.line) s+=`<text x="${L+pw+8}" y="${y+4}" font-size="12" fill="#9A6B00">${opts.line.fmt(lMax*i/4)}</text>`;
+    s+=`<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="rgba(140,180,240,.16)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#9FB4D0">${barFmt(bMax*i/4)}</text>`;
+    if(opts.line) s+=`<text x="${L+pw+8}" y="${y+4}" font-size="12" fill="#FFD97A">${opts.line.fmt(lMax*i/4)}</text>`;
   }
   bars.forEach((v,i)=>{
     const x=L+slot*i+(slot-bw)/2, h=ph*v/bMax, y=T+ph-h;
-    const fill=(opts.highlight&&opts.highlight(i))?"#F5B731":(opts.color||"#1473E6");
-    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${fill}"><title>${cats[i]}: ${opts.barTitle?opts.barTitle(v,i):barFmt(v)}</title></rect>`;
-    if(opts.barLabels) s+=`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#04122B">${opts.barLabels(v,i)}</text>`;
+    const fill=(opts.highlight&&opts.highlight(i))?`url(#${gid}g)`:(opts.color==="#60C8FF"?`url(#${gid}b)`:opts.color==="#04122B"?`url(#${gid}d)`:`url(#${gid}b)`);
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="7" fill="${fill}"><title>${cats[i]}: ${opts.barTitle?opts.barTitle(v,i):barFmt(v)}</title></rect>`;
+    if(opts.barLabels) s+=`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">${opts.barLabels(v,i)}</text>`;
     const lx=L+slot*i+slot/2;
     s+= opts.rotate
-      ? `<text x="${lx}" y="${T+ph+14}" text-anchor="end" font-size="12.5" fill="#33475E" transform="rotate(-32 ${lx} ${T+ph+14})">${cats[i]}</text>`
-      : `<text x="${lx}" y="${T+ph+20}" text-anchor="middle" font-size="12.5" fill="#33475E">${cats[i]}</text>`;
+      ? `<text x="${lx}" y="${T+ph+14}" text-anchor="end" font-size="12.5" fill="#C7D8F2" transform="rotate(-32 ${lx} ${T+ph+14})">${cats[i]}</text>`
+      : `<text x="${lx}" y="${T+ph+20}" text-anchor="middle" font-size="12.5" fill="#C7D8F2">${cats[i]}</text>`;
   });
   if(opts.line){
     const pts=opts.line.values.map((v,i)=>v===null?null:[L+slot*i+slot/2, T+ph-ph*v/lMax]).filter(Boolean);
@@ -179,23 +227,49 @@ function chart(el, cats, bars, barFmt, opts){
     opts.line.values.forEach((v,i)=>{
       if(v===null) return;
       const x=L+slot*i+slot/2, y=T+ph-ph*v/lMax;
-      s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#F5B731" stroke="#9A6B00"><title>${cats[i]}: ${opts.line.fmt(v)}</title></circle>`;
-      if(opts.line.labels) s+=`<text x="${x}" y="${y-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#9A6B00">${opts.line.fmt(v)}</text>`;
+      s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#F5B731" stroke="#7A4D00"><title>${cats[i]}: ${opts.line.fmt(v)}</title></circle>`;
+      if(opts.line.labels) s+=`<text x="${x}" y="${y-10}" text-anchor="middle" font-size="12" font-weight="700" fill="#FFD97A">${opts.line.fmt(v)}</text>`;
     });
   }
-  s+=`<line x1="${L}" y1="${T+ph}" x2="${L+pw}" y2="${T+ph}" stroke="#C9D6E8"/></svg>`;
+  s+=`<line x1="${L}" y1="${T+ph}" x2="${L+pw}" y2="${T+ph}" stroke="rgba(140,180,240,.35)"/></svg>`;
   el.innerHTML=s;
+}
+
+const prevK={};
+function setKPI(id,val,fmt){
+  const el=$(id); if(val===null||val===undefined||!isFinite(val)){el.textContent="—";prevK[id]=0;return;}
+  const from=prevK[id]||0, t0=performance.now(), dur=650;
+  prevK[id]=val;
+  function tick(now){const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=fmt(from+(val-from)*e);
+    if(p<1) requestAnimationFrame(tick); else el.textContent=fmt(val);}
+  requestAnimationFrame(tick);
+}
+function spark(id,values){
+  const el=$(id); if(!el) return;
+  const vals=values.map(v=>v===null||!isFinite(v)?0:v);
+  const mx=Math.max(...vals,0), mn=Math.min(...vals,0), rg=(mx-mn)||1;
+  const pts=vals.map((v,i)=>[4+i*(92/(vals.length-1||1)), 26-((v-mn)/rg)*20]);
+  const line=pts.map(p=>p.map(n=>n.toFixed(1)).join(",")).join(" ");
+  el.innerHTML=`<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polygon points="4,30 ${line} 96,30" fill="rgba(255,255,255,.22)"/><polyline points="${line}" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
 function render(){
   const f=filters(), t=aggregate(f,null);
-  $("k-bookings").textContent = t.bookings?fmtInt(t.bookings):"0";
-  $("k-cancel").textContent = t.bookings?fmtPct(t.canceled/t.bookings):"—";
+  setKPI("k-bookings", t.bookings, fmtInt);
+  setKPI("k-cancel", t.bookings?t.canceled/t.bookings:null, fmtPct);
   $("k-cancel-note").textContent = fmtInt(t.canceled)+" canceled incl. no-shows";
-  $("k-completed").textContent = fmtInt(t.completed);
-  $("k-adr").textContent = t.adrCount?fmtEUR2(t.adrSum/t.adrCount):"—";
-  $("k-revenue").textContent = fmtEUR(t.revenue);
-  $("k-lead").textContent = t.bookings?(t.lead/t.bookings).toFixed(1)+" days":"—";
+  setKPI("k-completed", t.completed, fmtInt);
+  setKPI("k-adr", t.adrCount?t.adrSum/t.adrCount:null, fmtEUR2);
+  setKPI("k-revenue", t.revenue, fmtEUR);
+  setKPI("k-lead", t.bookings?t.lead/t.bookings:null, v=>v.toFixed(1)+" days");
+  const sm=aggregateBy(f,3,"month",12);
+  spark("s-bookings", sm.map(x=>x.bookings));
+  spark("s-cancel", sm.map(x=>x.bookings?x.canceled/x.bookings:0));
+  spark("s-completed", sm.map(x=>x.completed));
+  spark("s-adr", sm.map(x=>x.adrCount?x.adrSum/x.adrCount:0));
+  spark("s-revenue", sm.map(x=>x.revenue));
+  spark("s-lead", sm.map(x=>x.bookings?x.lead/x.bookings:0));
   const parts=[f.hotel<0?"All hotels":DATA.hotels[f.hotel], f.segment<0?"all segments":DATA.segments[f.segment],
                f.year<0?"all years":String(DATA.years[f.year]), f.month<0?"all months":MONTHS[f.month-1]];
   $("showing").innerHTML = "Showing <strong>"+fmtInt(t.bookings)+" bookings</strong> — "+parts.join(" · ")+

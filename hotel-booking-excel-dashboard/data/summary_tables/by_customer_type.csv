@@ -1,0 +1,5 @@
+customer_type,bookings,canceled,cancellation_rate_pct,completed,avg_adr_completed,estimated_room_revenue,avg_lead_time,avg_nights_completed
+Transient,88935,36473,41.01,52462,106.02,19324675.57,93.8,3.4
+Transient-Party,25005,6383,25.53,18622,88.71,5054098.63,137.3,3.08
+Contract,4056,1262,31.11,2794,92.12,1484917.13,143.4,6.23
+Group,569,58,10.19,511,83.57,123284.7,55.4,2.78

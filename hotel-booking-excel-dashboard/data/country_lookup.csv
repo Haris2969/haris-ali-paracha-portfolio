@@ -1,0 +1,31 @@
+country_code,country_name,note
+PRT,Portugal,Domestic market for both hotels
+GBR,United Kingdom,
+FRA,France,
+ESP,Spain,
+DEU,Germany,
+ITA,Italy,
+IRL,Ireland,
+BEL,Belgium,
+BRA,Brazil,
+NLD,Netherlands,
+USA,United States,
+CHE,Switzerland,
+CN,China,Two-letter variant in source - same country as CHN (Episode 3 XLOOKUP teaching point)
+AUT,Austria,
+SWE,Sweden,
+CHN,China,Three-letter ISO code - same country as CN in source
+POL,Poland,
+ISR,Israel,
+RUS,Russia,
+NOR,Norway,
+ROU,Romania,
+FIN,Finland,
+DNK,Denmark,
+AUS,Australia,
+AGO,Angola,
+LUX,Luxembourg,
+MAR,Morocco,
+TUR,Turkiye,
+HUN,Hungary,
+Unknown,Unknown,Missing in source standardised in Step 2

@@ -1,0 +1,3 @@
+has_previous_cancellation,bookings,canceled,cancellation_rate_pct,completed,avg_adr_completed,estimated_room_revenue,avg_lead_time,avg_nights_completed
+No,112090,38236,34.11,73854,101.3,25919262.57,99.2,3.43
+Yes,6475,5940,91.74,535,60.34,67713.46,196.5,1.86

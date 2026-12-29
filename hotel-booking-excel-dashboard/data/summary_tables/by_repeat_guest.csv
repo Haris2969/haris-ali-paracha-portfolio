@@ -1,0 +1,3 @@
+repeat_guest_label,bookings,canceled,cancellation_rate_pct,completed,avg_adr_completed,estimated_room_revenue,avg_lead_time,avg_nights_completed
+New guest,115066,43627,37.91,71439,102.31,25502366.63,106.7,3.48
+Repeat guest,3499,549,15.69,2950,69.43,484609.4,33.3,2.04

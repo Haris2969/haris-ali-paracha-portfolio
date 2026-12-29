@@ -1,0 +1,9 @@
+market_segment,bookings,canceled,cancellation_rate_pct,completed,avg_adr_completed,estimated_room_revenue,avg_lead_time,avg_nights_completed
+Online TA,56129,20723,36.92,35406,114.9,13707139.09,83.3,3.35
+Offline TA/TO,24049,8301,34.52,15748,84.26,5659291.94,135.6,4.3
+Groups,19759,12093,61.2,7666,77.62,1869129.52,187.2,3.24
+Direct,12449,1930,15.5,10519,115.49,4097842.4,50.2,3.11
+Corporate,5231,989,18.91,4242,68.07,577892.19,22.2,2.01
+Complementary,715,87,12.17,628,3.17,4812.53,13.8,1.73
+Aviation,231,51,22.08,180,102.25,70868.36,4.5,3.84
+Unknown,2,2,100.0,0,,0.0,1.5,

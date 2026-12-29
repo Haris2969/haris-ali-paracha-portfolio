@@ -1,0 +1,6 @@
+distribution_channel,bookings,canceled,cancellation_rate_pct,completed,avg_adr_completed,estimated_room_revenue,avg_lead_time,avg_nights_completed
+TA/TO,97335,40123,41.22,57212,102.49,20802010.34,115.6,3.59
+Direct,14451,2550,17.65,11901,107.68,4323529.31,58.3,3.1
+Corporate,6584,1462,22.21,5122,68.31,827864.92,45.1,2.34
+GDS,190,37,19.47,153,122.29,33007.96,21.0,1.71
+Unknown,5,4,80.0,1,112.7,563.5,23.0,5.0

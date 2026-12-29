@@ -147,6 +147,31 @@
   .dash-foot a{color:var(--blue-bright);font-weight:700;text-decoration:none}
   .dash-foot a:hover{text-decoration:underline}
 
+  /* hero dashboard carousel */
+  .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .car-track::-webkit-scrollbar{display:none}
+  .car-slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+  .car-slide img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:13px;border:1px solid var(--line);margin-top:16px;background:#0a1428}
+  .car-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .car-kpis .kpi{padding:11px 13px}
+  .car-kpis .kpi .v{font-size:1.18rem}
+  .car-desc{color:var(--muted);font-size:.9rem;line-height:1.55;margin-top:12px}
+  .car-nav{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .car-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(47,123,255,.08);color:#fff;font-size:1.15rem;cursor:pointer;display:grid;place-content:center}
+  .car-btn:hover{background:var(--blue)}
+  .car-dots{display:flex;gap:7px;margin:0 auto}
+  .car-dots button{width:9px;height:9px;border-radius:50%;border:none;background:#1d3560;cursor:pointer;padding:0}
+  .car-dots button[aria-current="true"]{background:var(--blue-bright);width:26px;border-radius:99px}
+  .car-hint{font-size:.76rem;color:var(--faint);font-weight:600;letter-spacing:.04em}
+  /* stylised covers for projects without a dashboard screenshot */
+  .repo .thumb{height:148px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;position:relative;overflow:hidden}
+  .repo .thumb .bars{display:flex;align-items:flex-end;gap:6px;height:64px;margin-bottom:10px}
+  .repo .thumb .bars i{flex:1;border-radius:4px 4px 0 0;background:rgba(255,255,255,.28);display:block}
+  .repo .thumb .bars i:nth-child(2){background:rgba(255,255,255,.55)}
+  .repo .thumb .bars i:nth-child(4){background:#fff}
+  .repo .thumb b{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;color:#fff}
+  .repo .thumb span{font-size:.8rem;color:rgba(255,255,255,.78)}
+
   /* ---------- stats strip ---------- */
   .strip{border-bottom:1px solid var(--line);background:var(--bg-2)}
   .strip-in{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -407,36 +432,42 @@
         </div>
       </div>
 
-      <div class="dash" role="img" aria-label="Dashboard summary of the Global Electronics Retailer Analytics project: 55.76 million dollars in sales, 62,884 transactions, 15,266 customers, 67 stores, and a 61 percent repeat-customer rate.">
-        <div class="dash-head">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <b>Global Electronics Retailer — Analytics</b>
-          <span class="mono">POWER BI · DAX</span>
+      <div class="dash" aria-label="Swipe through Haris Ali Paracha dashboard projects">
+        <div class="car-track" id="carTrack">
+          <article class="car-slide">
+            <div class="dash-head"><span class="dots"><i></i><i></i><i></i></span><b>Global Electronics Retailer — Analytics</b><span class="mono">POWER BI · DAX</span></div>
+            <img src="https://raw.githubusercontent.com/Haris2969/Global-Electronics-Retailer-Analytics/main/Screenshots/Page%201%20Executive%20Sales%20Overview.PNG" alt="Global Electronics Retailer Power BI dashboard, executive sales overview" loading="lazy" />
+            <div class="car-kpis"><div class="kpi"><div class="v">$55.76M</div><div class="l">Total sales</div></div><div class="kpi"><div class="v">62,884</div><div class="l">Transactions</div></div><div class="kpi"><div class="v">61%</div><div class="l">Repeat customers</div></div></div>
+            <p class="car-desc">Root-cause analysis of the ~49% sales drop in 2020 — traced through store, product and customer segments, not just charts.</p>
+            <div class="dash-foot"><span><b>Type</b> Portfolio project</span><a href="https://github.com/Haris2969/Global-Electronics-Retailer-Analytics" target="_blank" rel="noopener">Open on GitHub →</a></div>
+          </article>
+          <article class="car-slide">
+            <div class="dash-head"><span class="dots"><i></i><i></i><i></i></span><b>Hotel Booking Excel Dashboard</b><span class="mono">EXCEL · KPI DASHBOARD</span></div>
+            <img src="hotel-booking-excel-dashboard/dashboard-screenshot.svg" alt="Hotel booking cancellation Excel dashboard with KPI cards and charts" loading="lazy" />
+            <div class="car-kpis"><div class="kpi"><div class="v">37.26%</div><div class="l">Cancellation rate</div></div><div class="kpi"><div class="v">118,565</div><div class="l">Bookings analysed</div></div><div class="kpi"><div class="v">€101.01</div><div class="l">Avg ADR</div></div></div>
+            <p class="car-desc">119,390 messy hotel bookings cleaned step by step in Excel into a cancellation dashboard — Episode 2 of From Zero to Data Analyst.</p>
+            <div class="dash-foot"><span><b>Type</b> Portfolio project</span><a href="https://github.com/Haris2969/hotel-booking-excel-dashboard" target="_blank" rel="noopener">Open on GitHub →</a></div>
+          </article>
+          <article class="car-slide">
+            <div class="dash-head"><span class="dots"><i></i><i></i><i></i></span><b>Amazon Sales Performance Analysis</b><span class="mono">POWER BI · DAX</span></div>
+            <img src="https://raw.githubusercontent.com/Haris2969/Amazon-Sales-Performance-Analysis/main/Screenshots/1.OVERVIEW.PNG" alt="Amazon Sales Performance Power BI dashboard, overview page" loading="lazy" />
+            <div class="car-kpis"><div class="kpi"><div class="v">120.30K</div><div class="l">Total sales</div></div><div class="kpi"><div class="v">~1,320</div><div class="l">Avg daily sales</div></div><div class="kpi"><div class="v">4 pages</div><div class="l">Interactive report</div></div></div>
+            <p class="car-desc">Amazon fashion sales by state, city, order status and product — KPIs, daily trend, product gallery and per-product drill-down.</p>
+            <div class="dash-foot"><span><b>Type</b> Portfolio project</span><a href="https://github.com/Haris2969/Amazon-Sales-Performance-Analysis" target="_blank" rel="noopener">Open on GitHub →</a></div>
+          </article>
+          <article class="car-slide">
+            <div class="dash-head"><span class="dots"><i></i><i></i><i></i></span><b>ShopNow Business Analysis</b><span class="mono">POWER BI · SQL</span></div>
+            <img src="https://raw.githubusercontent.com/Haris2969/ShopNow-Business-Analysis/main/Screenshots/Executive-Sales-Overview.PNG" alt="ShopNow Sales and Customer Analytics Power BI dashboard, executive overview" loading="lazy" />
+            <div class="car-kpis"><div class="kpi"><div class="v">66.6K</div><div class="l">Total sales</div></div><div class="kpi"><div class="v">7.4K</div><div class="l">Avg order value</div></div><div class="kpi"><div class="v">3 pages</div><div class="l">Management report</div></div></div>
+            <p class="car-desc">Business Analysis case study from relational tables to a three-page management dashboard, with insights and recommendations.</p>
+            <div class="dash-foot"><span><b>Type</b> Portfolio project</span><a href="https://github.com/Haris2969/ShopNow-Business-Analysis" target="_blank" rel="noopener">Open on GitHub →</a></div>
+          </article>
         </div>
-        <div class="kpis">
-          <div class="kpi"><div class="v"><em>$</em>55.76M</div><div class="l">Total sales analysed</div></div>
-          <div class="kpi"><div class="v">62,884</div><div class="l">Transactions</div></div>
-          <div class="kpi"><div class="v">15,266</div><div class="l">Customers</div></div>
-          <div class="kpi"><div class="v">67 <em>stores</em></div><div class="l">26,326 orders</div></div>
-        </div>
-        <div class="dash-row">
-          <div class="donut">
-            <svg width="118" height="118" viewBox="0 0 118 118">
-              <circle cx="59" cy="59" r="50" fill="none" stroke="#16233f" stroke-width="13"/>
-              <circle cx="59" cy="59" r="50" fill="none" stroke="#2f7bff" stroke-width="13"
-                      stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="122.5"/>
-            </svg>
-            <div class="c"><b>61%</b><span>REPEAT<br/>CUSTOMERS</span></div>
-          </div>
-          <div>
-            <h3>Root-cause analysis, not just charts</h3>
-            <p>When sales fell ~49% in 2020, I traced the drop through store, product and customer segments to separate a real demand problem from a reporting artefact.</p>
-          </div>
-        </div>
-        <div class="dash-foot">
-          <span><b>Stack</b> PostgreSQL · SQL · Power Query · DAX</span>
-          <span><b>Type</b> Portfolio project</span>
-          <a href="https://github.com/Haris2969/Global-Electronics-Retailer-Analytics" target="_blank" rel="noopener">Open on GitHub →</a>
+        <div class="car-nav">
+          <button class="car-btn" id="carPrev" aria-label="Previous dashboard">‹</button>
+          <div class="car-dots" id="carDots"></div>
+          <span class="car-hint">SWIPE</span>
+          <button class="car-btn" id="carNext" aria-label="Next dashboard">›</button>
         </div>
       </div>
     </div>
@@ -525,6 +556,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="9" cy="18" r="3"/><path d="m8.5 7.5 6.5.3M7.5 8.8l.8 6.2M15.8 10.5l-4.4 5.2"/></svg>
             <span class="cat">ML</span>
           </div>
+          <div class="thumb" style="background:linear-gradient(140deg,#123a7a,#0a1e42)" aria-hidden="true"><div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:95%"></i></div><b>RECOMMENDER SYSTEM</b><span>Python · Jupyter Notebook</span></div>
           <h3>Recommendation House</h3>
           <p>A recommendation-system project built in Jupyter Notebook — exploring how past behaviour can be turned into relevant, personalised suggestions.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">Recommender systems</span></div>
@@ -536,6 +568,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="9" cy="18" r="3"/><path d="m8.5 7.5 6.5.3M7.5 8.8l.8 6.2M15.8 10.5l-4.4 5.2"/></svg>
             <span class="cat">DEEP LEARNING</span>
           </div>
+          <div class="thumb" style="background:linear-gradient(140deg,#0d4a5c,#082636)" aria-hidden="true"><div class="bars"><i style="height:25%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i></div><b>DEEP LEARNING · CNN</b><span>Medical image classification</span></div>
           <h3>Lung Cancer Detection Using CNN</h3>
           <p>Deep-learning image classification: a convolutional neural network trained to detect signs of lung cancer from medical imagery.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">CNN</span><span class="tag">Computer vision</span></div>
@@ -547,6 +580,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="9" cy="18" r="3"/><path d="m8.5 7.5 6.5.3M7.5 8.8l.8 6.2M15.8 10.5l-4.4 5.2"/></svg>
             <span class="cat">NLP</span>
           </div>
+          <div class="thumb" style="background:linear-gradient(140deg,#3b2a72,#1b1240)" aria-hidden="true"><div class="bars"><i style="height:55%"></i><i style="height:35%"></i><i style="height:75%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:60%"></i></div><b>NLP · TEXT CLASSIFICATION</b><span>Preprocessing · evaluation</span></div>
           <h3>Hate Speech Detection</h3>
           <p>Text-classification model that flags hate speech in written content — NLP preprocessing, feature extraction and classifier evaluation.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Text classification</span></div>
@@ -558,6 +592,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="9" cy="18" r="3"/><path d="m8.5 7.5 6.5.3M7.5 8.8l.8 6.2M15.8 10.5l-4.4 5.2"/></svg>
             <span class="cat">NLP</span>
           </div>
+          <div class="thumb" style="background:linear-gradient(140deg,#14532d,#0a2e1a)" aria-hidden="true"><div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:95%"></i></div><b>ML · CLASSIFICATION</b><span>Text features · model comparison</span></div>
           <h3>Spam Email Detector</h3>
           <p>A machine-learning classifier that separates spam from legitimate email, built on classic text-feature engineering and model comparison.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Classification</span></div>
@@ -569,6 +604,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="9" cy="18" r="3"/><path d="m8.5 7.5 6.5.3M7.5 8.8l.8 6.2M15.8 10.5l-4.4 5.2"/></svg>
             <span class="cat">ML</span>
           </div>
+          <div class="thumb" style="background:linear-gradient(140deg,#7a3a12,#40200a)" aria-hidden="true"><div class="bars"><i style="height:30%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:88%"></i></div><b>REGRESSION · SCIKIT-LEARN</b><span>Feature engineering · modelling</span></div>
           <h3>House Prices — Advanced Regression</h3>
           <p>Predicting house prices with advanced regression techniques: feature engineering, handling skewed data, and comparing model performance.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Regression</span><span class="tag">Scikit-learn</span></div>
@@ -580,6 +616,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="9" cy="18" r="3"/><path d="m8.5 7.5 6.5.3M7.5 8.8l.8 6.2M15.8 10.5l-4.4 5.2"/></svg>
             <span class="cat">ML</span>
           </div>
+          <div class="thumb" style="background:linear-gradient(140deg,#5c1a3a,#2e0d1e)" aria-hidden="true"><div class="bars"><i style="height:65%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:92%"></i><i style="height:70%"></i></div><b>MODEL COMPARISON</b><span>Algorithms side by side</span></div>
           <h3>Machine Learning Models &amp; Comparison</h3>
           <p>Side-by-side comparison of machine-learning models — how different algorithms perform on the same problem, and how to choose between them.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Model evaluation</span></div>
@@ -591,6 +628,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
             <span class="cat">CERTIFICATIONS</span>
           </div>
+          <div class="thumb" style="background:linear-gradient(140deg,#715c0d,#3a2f08)" aria-hidden="true"><div class="bars"><i style="height:45%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:82%"></i><i style="height:62%"></i><i style="height:90%"></i></div><b>GOOGLE BI · COURSEWORK</b><span>BI &amp; Advanced Data Analytics</span></div>
           <h3>Certification Projects</h3>
           <p>Hands-on projects completed as part of my Google Business Intelligence and Advanced Data Analytics certification coursework.</p>
           <div class="tags"><span class="tag">Google BI</span><span class="tag">Data analytics</span><span class="tag">Coursework</span></div>
@@ -1014,6 +1052,37 @@
       menuBtn.setAttribute("aria-expanded", "false");
     }
   });
+
+
+  /* hero dashboard carousel */
+  var carTrack=document.getElementById("carTrack");
+  if(carTrack){
+    var slides=carTrack.children, dotsBox=document.getElementById("carDots"), cur=0, timer=null;
+    for(var i=0;i<slides.length;i++){
+      (function(idx){
+        var d=document.createElement("button");
+        d.setAttribute("aria-label","Show dashboard "+(idx+1));
+        d.addEventListener("click",function(){go(idx);restart();});
+        dotsBox.appendChild(d);
+      })(i);
+    }
+    function paint(){for(var j=0;j<dotsBox.children.length;j++){dotsBox.children[j].setAttribute("aria-current",j===cur?"true":"false");}}
+    function go(idx){cur=(idx+slides.length)%slides.length;carTrack.scrollTo({left:slides[cur].offsetLeft,behavior:"smooth"});paint();}
+    document.getElementById("carPrev").addEventListener("click",function(){go(cur-1);restart();});
+    document.getElementById("carNext").addEventListener("click",function(){go(cur+1);restart();});
+    var ticking=false;
+    carTrack.addEventListener("scroll",function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        var idx=Math.round(carTrack.scrollLeft/carTrack.clientWidth);
+        if(idx!==cur&&idx>=0&&idx<slides.length){cur=idx;paint();}
+        ticking=false;
+      });
+    });
+    function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1);},6000);}
+    carTrack.addEventListener("pointerdown",function(){clearInterval(timer);});
+    paint();restart();
+  }
 
   /* github repo filter */
   var chips = document.querySelectorAll(".chip[data-filter]");

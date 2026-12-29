@@ -187,6 +187,13 @@
     .dash-head span{font-size:.66rem}
   }
 
+
+  .dash{overflow:hidden;max-width:100%}
+  .car-track{width:100%}
+  .car-slide{box-sizing:border-box;overflow:hidden}
+  .car-slide img{max-width:100%}
+  .dash-head b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
   /* ---------- stats strip ---------- */
   .strip{border-bottom:1px solid var(--line);background:var(--bg-2)}
   .strip-in{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -1082,7 +1089,7 @@
       })(i);
     }
     function paint(){for(var j=0;j<dotsBox.children.length;j++){dotsBox.children[j].setAttribute("aria-current",j===cur?"true":"false");}}
-    function go(idx){cur=(idx+slides.length)%slides.length;carTrack.scrollTo({left:slides[cur].offsetLeft,behavior:"smooth"});paint();}
+    function go(idx){cur=(idx+slides.length)%slides.length;carTrack.scrollTo({left:cur*carTrack.clientWidth,behavior:"smooth"});paint();}
     document.getElementById("carPrev").addEventListener("click",function(){go(cur-1);restart();});
     document.getElementById("carNext").addEventListener("click",function(){go(cur+1);restart();});
     var ticking=false;

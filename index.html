@@ -212,6 +212,50 @@
   .skill-chips .row-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
   .skill-chips span:not(.row-label){font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(47,123,255,.09);border:1px solid var(--line);color:#d7e5ff}
 
+  /* ---------- professional alignment polish (hero / banner / chips) ---------- */
+  .hero{padding:72px 0 80px}
+  .hero-grid{gap:56px}
+  .hero-id{gap:18px;margin-bottom:4px}
+  .hero h1{margin:18px 0 8px;line-height:1.04;letter-spacing:-.01em}
+  .role{line-height:1.35}
+  .lede{line-height:1.65;margin-top:16px}
+  .hero-ctas{align-items:center;gap:14px;margin-top:32px}
+  .hero-ctas .btn{display:inline-flex;align-items:center;justify-content:center}
+  .hero-meta{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);gap:10px 24px;line-height:1.5}
+  .strip-in{gap:1px;background:var(--line);border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0;max-width:1116px;width:calc(100% - 44px)}
+  .stat{background:var(--bg-2);border-left:none;padding:28px 20px;display:flex;flex-direction:column;justify-content:flex-start}
+  .stat:first-child{padding-left:20px}
+  .stat .v{font-size:1.78rem;line-height:1.15;min-height:2.05rem;display:flex;align-items:baseline;gap:2px}
+  .stat .l{font-size:.88rem;line-height:1.45;margin-top:6px;max-width:16ch}
+  .skills-block{padding:24px 0 30px;display:flex;flex-direction:column;gap:14px}
+  .skill-chips{display:grid;grid-template-columns:148px 1fr;gap:8px 18px;padding:0;align-items:start}
+  .skill-chips:last-of-type{padding-bottom:0}
+  .skill-chips .row-label{padding-top:8px;margin-right:0;line-height:1.4}
+  .skill-chips .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .skill-chips span:not(.row-label){font-size:.84rem;line-height:1.25;padding:7px 13px;white-space:nowrap}
+  @media (max-width:980px){
+    .strip-in{grid-template-columns:repeat(3,1fr)}
+    .stat{border-top:none;padding:24px 18px}
+    .stat:nth-child(odd){padding-left:18px}
+    .hero-grid{gap:44px}
+  }
+  @media (max-width:680px){
+    .hero{padding:48px 0 60px}
+    .hero-id{gap:14px}
+    .hero-ctas{gap:10px}
+    .hero-ctas a.btn.btn-hire{flex:1 1 100%;min-height:56px}
+    .hero-meta{gap:8px 18px}
+    .strip-in{grid-template-columns:1fr 1fr}
+    .stat{padding:20px 16px}
+    .stat:nth-child(odd){padding-left:16px}
+    .stat .v{font-size:1.55rem;min-height:1.8rem}
+    .stat .l{font-size:.84rem}
+    .skills-block{padding:20px 0 26px;gap:16px}
+    .skill-chips{grid-template-columns:1fr;gap:8px}
+    .skill-chips .row-label{padding-top:0}
+    .skill-chips span:not(.row-label){white-space:normal}
+  }
+
   /* ---------- github repos ---------- */
   .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
   .chip{
@@ -539,17 +583,19 @@
       <div class="stat"><div class="v">MSc</div><div class="l">Data Science, Grade A — IMS Peshawar</div></div>
       <div class="stat"><div class="v">Remote</div><div class="l">Worldwide, based in Islamabad</div></div>
     </div>
-    <div class="wrap skill-chips" aria-label="Tools">
+    <div class="wrap skills-block">
+    <div class="skill-chips" aria-label="Tools">
       <span class="row-label">Tools</span>
-      <span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Excel</span><span>Automation</span><span>Tableau</span><span>Looker Studio</span>
+      <div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Excel</span><span>Automation</span><span>Tableau</span><span>Looker Studio</span></div>
     </div>
-    <div class="wrap skill-chips" aria-label="Analysis">
+    <div class="skill-chips" aria-label="Analysis">
       <span class="row-label">Analysis</span>
-      <span>Insights Analysis</span><span>Root Cause Analysis</span><span>Gap Analysis</span><span>BRD</span><span>FRD</span><span>Requirements Documentation</span><span>Data Modeling</span><span>KPI Reporting</span><span>ETL</span><span>Data Cleaning</span>
+      <div class="chips"><span>Insights Analysis</span><span>Root Cause Analysis</span><span>Gap Analysis</span><span>BRD</span><span>FRD</span><span>Requirements Documentation</span><span>Data Modeling</span><span>KPI Reporting</span><span>ETL</span><span>Data Cleaning</span></div>
     </div>
-    <div class="wrap skill-chips" aria-label="Consulting">
+    <div class="skill-chips" aria-label="Consulting">
       <span class="row-label">H. Consultation</span>
-      <span>Business Decisions</span><span>Business Consulting</span><span>Decision Support</span><span>KPI Systems</span>
+      <div class="chips"><span>Business Decisions</span><span>Business Consulting</span><span>Decision Support</span><span>KPI Systems</span></div>
+    </div>
     </div>
   </div>
 

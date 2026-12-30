@@ -207,8 +207,10 @@
   .stat .v{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
   .stat .v em{font-style:normal;color:var(--blue-bright)}
   .stat .l{color:var(--muted);font-size:.9rem;margin-top:4px;font-weight:500}
-  .skill-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 26px}
-  .skill-chips span{font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(47,123,255,.09);border:1px solid var(--line);color:#d7e5ff}
+  .skill-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px;align-items:center}
+  .skill-chips:last-of-type{padding-bottom:26px}
+  .skill-chips .row-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .skill-chips span:not(.row-label){font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(47,123,255,.09);border:1px solid var(--line);color:#d7e5ff}
 
   /* ---------- github repos ---------- */
   .filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
@@ -537,8 +539,13 @@
       <div class="stat"><div class="v">MSc</div><div class="l">Data Science, Grade A — IMS Peshawar</div></div>
       <div class="stat"><div class="v">Remote</div><div class="l">Worldwide, based in Islamabad</div></div>
     </div>
-    <div class="wrap skill-chips" aria-label="Core skills">
+    <div class="wrap skill-chips" aria-label="Tools">
+      <span class="row-label">Tools</span>
       <span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Excel</span><span>Automation</span><span>Tableau</span><span>Looker Studio</span>
+    </div>
+    <div class="wrap skill-chips" aria-label="Analysis">
+      <span class="row-label">Analysis</span>
+      <span>Insights Analysis</span><span>Root Cause Analysis</span><span>Gap Analysis</span><span>BRD</span><span>FRD</span><span>Requirements Documentation</span><span>Data Modeling</span><span>KPI Reporting</span><span>ETL</span><span>Data Cleaning</span>
     </div>
   </div>
 
